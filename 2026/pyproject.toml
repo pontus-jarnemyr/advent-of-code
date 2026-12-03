@@ -17,3 +17,8 @@ aoc = "aoc.main:app"
 [build-system]
 requires = ['setuptools>=82.0.1']
 build-backend = 'setuptools.build_meta'
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

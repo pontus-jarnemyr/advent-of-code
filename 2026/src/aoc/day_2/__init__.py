@@ -1,5 +1,4 @@
 import typer
-from argparse import ArgumentParser
 from pathlib import Path
 
 from aoc.shared import (
@@ -65,19 +64,20 @@ def _solve_part_one(input_file: Path) -> int:
 def _solve_part_two(input_file: Path) -> int:
     with open(input_file, "r", encoding="utf-8") as f:
         content = f.read().strip()
+    return figure_it_out(content)[1]
 
+
+def figure_it_out(asdf: str) -> tuple[str, int]:
+    """Returns the sorted waypoints and total distance traveled for given input."""
+    # Starting at 'r',
+    # grouping identical colors first takes 6-step full laps when available.
+    # Ordering distinct groups backwards maximizes the jump distance
+    # (5, 4, 3, 2, or 1 step forward)
+    # whenever the robot must switch to a new color.
+    sort_key = {'r': 1, 'v': 2, 'b': 3, 'g': 4, 'y': 5, 'o': 6}
+    sort_prog = ''.join(sorted(asdf, key=lambda c: sort_key[c]))
     robot = Robot()
-    moved = 0
-
-
-def main():
-    parser = ArgumentParser("AoC - Day 2")
-    parser.add_argument("-i", "--input-file", type=Path, help="Path to input file", required=True)
-    args = parser.parse_args()
-
-    print(_solve_part_one(args.input_file))
-    print(_solve_part_two(args.input_file))
-
-
-if __name__ == "__main__":
-    main()
+    sum_moves = 0
+    for wpt in sort_prog:
+        sum_moves += robot.move_to_waypoint(wpt)
+    return sort_prog, sum_moves
