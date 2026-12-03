@@ -1,6 +1,29 @@
 import collections
+import typer
 from argparse import ArgumentParser
 from pathlib import Path
+
+from aoc.shared import (
+    verbose_option,
+    input_file_option,
+    part_option,
+    Part
+)
+
+
+app = typer.Typer()
+
+
+@app.command()
+def day_1(
+    input_file: input_file_option,
+    verbose: verbose_option = False,
+    part: part_option = Part.BOTH
+):
+    if part.ONE in part.active_parts:
+        typer.echo(_solve_part_one(input_file))
+    if part.TWO in part.active_parts:
+        typer.echo(_solve_part_two(input_file))
 
 
 def _solve_part_one(input_file: Path) -> int:
@@ -25,17 +48,3 @@ def _solve_part_two(input_file: Path) -> int:
         if i >= 3:
             break
     return res
-
-
-def main():
-    parser = ArgumentParser("AoC - Day 1")
-    parser.add_argument("-i", "--input-file", type=Path, help="Path to input file", required=True)
-    args = parser.parse_args()
-    part_one_ans = _solve_part_one(args.input_file)
-    print(part_one_ans)
-    part_two_ans = _solve_part_two(args.input_file)
-    print(part_two_ans)
-
-
-if __name__ == "__main__":
-    main()

@@ -1,0 +1,19 @@
+[project]
+name = "aoc"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Pontus Jarnemyr", email = "pontusjarnemyr@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.29.1",
+]
+
+[project.scripts]
+aoc = "aoc.main:app"
+
+[build-system]
+requires = ['setuptools>=82.0.1']
+build-backend = 'setuptools.build_meta'
