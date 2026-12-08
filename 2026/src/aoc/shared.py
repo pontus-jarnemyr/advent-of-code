@@ -4,6 +4,13 @@ from enum import Enum
 from pathlib import Path
 from typing import Annotated
 
+__all__ = [
+    "Part",
+    "verbose_option",
+    "input_file_option",
+    "part_option",
+]
+
 
 class Part(str, Enum):
     ONE = "one"
@@ -46,4 +53,3 @@ part_option = Annotated[
         help="Which part to run",
     ),
 ]
-
